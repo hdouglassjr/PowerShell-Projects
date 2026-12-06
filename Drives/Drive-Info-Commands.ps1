@@ -9,6 +9,7 @@ Get-WmiObject Win32_LogicalDisk -ErrorAction SilentlyContinue | Where-Object { $
     }
 }
 
-get-volume -driveletter (97..122) -ErrorAction SilentlyContinue
+Get-Volume -DriveLetter ([char[]](65..90)) -ErrorAction SilentlyContinue
 
-gcim win32_computersystem -computer SRV1,SRV2 | Select PSComputername,@{Name="Memory";Expression={$_.TotalPhysicalMemory/1GB -as [int]}}
+Get-CimInstance -ClassName Win32_ComputerSystem -ComputerName SRV1, SRV2 |
+    Select-Object -Property PSComputerName, @{Name='Memory'; Expression={$_.TotalPhysicalMemory / 1GB -as [int]}}

@@ -5,6 +5,9 @@
 		},
 		{
 			"path": "../../../PowerShell"
+		},
+		{
+			"path": "Building A Profile Strategy"
 		}
 	],
 	"settings": {
